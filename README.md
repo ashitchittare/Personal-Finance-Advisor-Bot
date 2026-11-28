@@ -1,228 +1,342 @@
-# 💰 Personal Finance Advisor Bot (FinBot)
+# Personal Finance Advisor Bot
+### AI-Powered Financial Planning Assistant
 
-A production-ready full-stack web application for personal wealth management, intelligent cashflow tracking, category budgeting, savings goals planning, monthly statements, and AI-powered financial advising using Google Gemini API.
-
-All currency denominations throughout the application are formatted in **₹ Indian Rupees (INR)**.
-
----
-
-## 🌟 Key Features
-
-### 1. 🔐 Authentication & Multi-User Security
-- User registration, login, and secure session management via **Flask-Login**.
-- Strong password hashing with **Werkzeug** security (`generate_password_hash` / `check_password_hash`).
-- **Strict Data Isolation**: Every financial transaction, budget cap, savings milestone, and AI chat history is scoped to `user_id`.
-
-### 2. 📊 Dynamic Financial Dashboard
-- Live KPI cards: **Total Income**, **Total Expenses**, **Net Savings**, and **Savings Rate %**.
-- Interactive **Chart.js** visualizations:
-  - 6-Month Income vs Expenses vs Net Savings trend chart.
-  - Monthly Category Expense Distribution (Doughnut Chart).
-- Category budget compliance status with color-coded warning progress bars.
-- Savings goals progress meters.
-- Consolidated recent transactions feed with quick filters.
-
-### 3. 💵 Income Management
-- Add, edit, and delete income entries.
-- Multi-source classification (*Salary, Freelance, Investments / Dividends, Business, Rental, Bonus, Stipend, etc.*).
-- Mark recurring monthly inflows vs one-time earnings.
-- Real-time search and multi-parameter filters (by source, month, year).
-
-### 4. 💳 Expense Management
-- Add, edit, and delete expense records.
-- Categorization across 13 major heads (*Food & Dining, Groceries, Rent & Housing, Transport & Fuel, Utilities & Bills, Education, Shopping, Entertainment, Healthcare, Fitness, SIP Investments, etc.*).
-- Tag payment modes (*UPI - GPay/PhonePe/Paytm, Credit Card, Debit Card, Net Banking, Cash*).
-- Search, filter by category/month/year, and compute dynamic averages.
-
-### 5. 🎯 Monthly Category Budget Planner
-- Set monthly budget limits per expense category for any target month & year.
-- Compare budgeted allocations against actual live spending.
-- Visual progress bars with automated color coding:
-  - 🟢 **< 80%**: On Track
-  - 🟡 **80% - 100%**: Nearing Limit
-  - 🔴 **> 100%**: Over-Budget Alert
-- Displays remaining budget buffers and highlights unbudgeted spending.
-
-### 6. 🏆 Financial Goals & Savings Milestones
-- Create goal milestones (*Emergency Fund, Laptop Upgrade, Vacation, Vehicle, Higher Education*).
-- Define target amount, current saved amount, and target deadline.
-- Automated monthly deposit calculation: computes exact **₹/month** needed to achieve each goal on time.
-- Direct **"Add Funds / Deposit"** modal to increment goal savings.
-
-### 7. 📑 Monthly Financial Reports & Audits
-- Deep monthly financial health statements.
-- Income vs Expense breakdown tables with share percentages.
-- **AI Financial Audit Generator**: Prompts Google Gemini to perform a 360-degree audit of the selected statement.
-- **One-Click CSV Export**: Download all transactions for any month as a formatted CSV file.
-
-### 8. 🤖 FinBot AI Financial Advisor (Google Gemini API)
-- Real-time chat interface connected to **Google Gemini API** (`gemini-2.5-flash`).
-- Dynamic prompt injection providing FinBot with the logged-in user's actual financial context (inflows, outflows, overspent categories, active goals).
-- Quick suggestion chips:
-  - *Analyze spending patterns*
-  - *Identify budget leakages*
-  - *How to save ₹10,000 more*
-  - *50/30/20 budget recommendation*
-  - *Savings goal feasibility check*
-- Chat history persistence in SQLite per user with clear-history capability.
-- Offline rule-based fallback if no API key is provided.
+[![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Flask-3.1-black?style=flat&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=flat&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![Gemini AI](https://img.shields.io/badge/Gemini_AI-3.8_Flash-4285F4?style=flat&logo=google&logoColor=white)](https://ai.google.dev/)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![Chart.js](https://img.shields.io/badge/Chart.js-4.0-FF6384?style=flat&logo=chartdotjs&logoColor=white)](https://www.chartjs.org/)
 
 ---
 
-## 🛠️ Tech Stack
+## 📌 Project Overview
 
-- **Backend**: Python 3.10+, Flask 3.x
-- **Database & ORM**: SQLite, SQLAlchemy, Flask-SQLAlchemy
-- **Authentication**: Flask-Login, Werkzeug Security
-- **Frontend**: HTML5, CSS3 (Modern Fintech Theme), JavaScript (ES6+)
-- **UI Framework**: Bootstrap 5.3, Bootstrap Icons
-- **Visualizations**: Chart.js 4.4
-- **AI Integration**: Google Gemini API via `google-genai` SDK
-- **Configuration**: `python-dotenv`
+The **Personal Finance Advisor Bot** is an intelligent, full-stack personal financial planning assistant developed to help individuals take control of their finances with clarity, intelligence, and confidence. 
+
+By integrating modern backend technologies with **Google Gemini AI**, the system enables users to:
+- Record and categorize monthly income (salaries, client invoices, stipends, allowances).
+- Log daily and weekly living expenses with essential vs. discretionary classification.
+- Detect overspending across categories in real time.
+- Generate automated, personalized budget plans adapted to user persona (50/30/20 rule, freelance buffer rule, student allowance model, household model).
+- Establish and track progress toward savings goals and liquid emergency funds.
+- Converse with a real-time **AI Financial Advisor Bot** grounded in live user data.
+- Synthesize comprehensive monthly financial performance reports with health scores and strategic recommendations.
 
 ---
 
-## 📁 Project Architecture
+## 👩‍🏫 Mentor & Academic Details
+
+- **Mentor**: Sai prathyusha Nagilla
+- **Contact / Feedback Email**: `prathyusha+mentor@thesmartbridge.com`
+- **Curriculum / Program**: SmartBridge / AICTE AI Financial Planning Capstone Project
+
+---
+
+## 📊 Project Statistics & Epic Mapping
+
+| Metric | Target | Status |
+|:---|:---:|:---:|
+| **Total Epics** | **8** | ✅ Complete |
+| **Total Tasks** | **15** | ✅ Complete |
+| **Total Subtasks** | **0** | ✅ Clean Architecture |
+| **Unit & Integration Tests** | **15** | ✅ 100% Passing |
+
+### 🗂️ 8 Epics & 15 Tasks Breakdown
+
+1. **Epic 1: Project Setup & Technical Architecture**
+   - *Task 1*: Establish Python virtual environment, Flask application factory, and configuration system.
+   - *Task 2*: Implement project folder structure, environment variable handling, and base templates.
+2. **Epic 2: Database Modeling & Persistence**
+   - *Task 3*: Design relational schema for Users, Incomes, Expenses, Budgets, Savings Goals, and Chat Records.
+   - *Task 4*: Implement SQLAlchemy ORM models, relations, cascade deletes, and SQLite persistence.
+3. **Epic 3: User Authentication & Multi-Persona Management**
+   - *Task 5*: Build secure user registration, password hashing (`Werkzeug`), login/logout session handling (`Flask-Login`).
+   - *Task 6*: Implement multi-persona profiles (Salaried Professional, College Student, Freelancer, Household Manager) with instant demo switchers.
+4. **Epic 4: Income & Transaction Management**
+   - *Task 7*: Develop multi-source income tracking supporting fixed wages, variable client invoices, and recurring schedules.
+   - *Task 8*: Build daily/weekly expense logging with category classification and essential vs. discretionary tagging.
+5. **Epic 5: Budget Planning Engine**
+   - *Task 9*: Build category-level budget limit configuration and variance tracking.
+   - *Task 10*: Implement real-time overspending alerts with visual indicators (Safe, Near Limit, Over Budget).
+6. **Epic 6: Savings & Emergency Fund Management**
+   - *Task 11*: Implement savings goals tracking with visual progress meters and milestone calculation.
+   - *Task 12*: Build automated Emergency Fund benchmark calculator (3-to-6 months essential buffer).
+7. **Epic 7: Gemini AI Advisor Integration**
+   - *Task 13*: Integrate Google GenAI SDK (`google-genai` / `gemini-3.8-flash`) with financial prompt grounding and fallback heuristic intelligence.
+   - *Task 14*: Build interactive real-time AI Advisor Chatbot interface with persona-tailored prompt suggestions.
+8. **Epic 8: Analytics, Visualization & Monthly Financial Reporting**
+   - *Task 15*: Develop interactive Chart.js visualizations (Category Doughnut, Income vs. Expense Trend) and monthly executive PDF/print financial performance reports.
+
+---
+
+## 🎭 Scenarios & Demonstration Guide
+
+The platform includes built-in one-click demo loaders for all 4 required scenarios:
 
 ```
-Personal-Finance-Advisor-Bot/
-│
-├── app/
-│   ├── __init__.py           # Flask app factory, LoginManager, db init & jinja filters
-│   ├── config.py             # Configuration classes (Dev, Prod, Test, API Keys)
-│   ├── models.py             # SQLAlchemy Models (User, Income, Expense, Budget, SavingsGoal, etc.)
-│   ├── routes/
-│   │   ├── __init__.py
-│   │   ├── auth.py           # Login, Register, Logout, Profile routes
-│   │   ├── main.py           # Landing page, Dashboard, Chart API endpoints
-│   │   ├── income.py         # Income CRUD and filters
-│   │   ├── expense.py        # Expense CRUD and category tracking
-│   │   ├── budget.py         # Budget Planner & compliance engine
-│   │   ├── goals.py          # Savings goals & contribution math
-│   │   ├── reports.py        # Statements, AI audit generation, CSV exports
-│   │   └── advisor.py        # FinBot AI chat interface & API
-│   ├── services/
-│   │   ├── __init__.py
-│   │   ├── analytics.py      # Financial calculations & statistical aggregations
-│   │   └── ai_advisor.py     # Gemini AI prompt orchestration & context injection
-│   ├── templates/            # Jinja2 HTML templates
-│   │   ├── base.html         # Fintech shell with sidebar, navbar, toasts
-│   │   ├── landing.html      # Landing showcase
-│   │   ├── dashboard.html    # KPI cards, trend charts, transactions
-│   │   ├── auth/             # Login, Register, Profile
-│   │   ├── income/           # Income tracker
-│   │   ├── expense/          # Expense tracker
-│   │   ├── budget/           # Budget planner
-│   │   ├── goals/            # Savings milestones
-│   │   ├── reports/          # Monthly statements
-│   │   └── advisor/          # AI FinBot chat interface
-│   └── static/
-│       ├── css/style.css     # Fintech UI styling (Indigo/Emerald theme)
-│       └── js/
-│           ├── main.js       # UI interactions & modal pre-fills
-│           ├── charts.js     # Chart.js configs & rendering
-│           └── advisor.js    # AI chat client & markdown parser
-│
-├── instance/                 # SQLite database folder (auto-generated)
-├── tests/                    # Automated test suite
-│   ├── test_auth.py          # Auth & session security tests
-│   ├── test_finance.py       # CRUD & budget calculation tests
-│   └── test_advisor.py       # AI advisor & context grounding tests
-├── .env.example              # Environment variables template
-├── .gitignore                # Git ignore rules
-├── requirements.txt          # Python dependencies
-├── seed_data.py              # Demo dataset seeder
-├── run.py                    # Application entry point
-└── README.md                 # Documentation
++-------------------------------------------------------------------------------+
+|                        4 TESTABLE DEMO SCENARIOS                              |
++-------------------------------------------------------------------------------+
+| Scenario 1: Salaried Professional (Alex Vance)                                |
+|   - Income: $5,500/mo salary                                                  |
+|   - Categories: Rent ($1,800), Food ($650), Transport ($300), Entertainment  |
+|   - Highlights: Overspending in Entertainment ($480 > $350); 50/30/20 Plan    |
++-------------------------------------------------------------------------------+
+| Scenario 2: College Student (Sam Rivera)                                      |
+|   - Income: $850/mo (Allowance + Work-Study)                                  |
+|   - Categories: Dorm contribution, Textbooks, Campus dining, Coffee           |
+|   - Highlights: Essential vs Discretionary tracking, waste-reduction advice   |
++-------------------------------------------------------------------------------+
+| Scenario 3: Freelancer / Contractor (Jordan Reed)                             |
+|   - Income: Variable earnings from 3 distinct clients ($4,600)                |
+|   - Categories: Software licenses, Cloud servers, Co-working pass             |
+|   - Highlights: Fluctuating cashflow adaptation, 6-month emergency buffer     |
++-------------------------------------------------------------------------------+
+| Scenario 4: Household Manager (Morgan Family)                                 |
+|   - Income: Shared family income $7,200 ($4,200 Primary + $3,000 Partner)     |
+|   - Categories: Groceries ($1,220), Utilities ($440), Child Education ($530)  |
+|   - Highlights: Consolidated reporting, overruns in groceries & utilities    |
++-------------------------------------------------------------------------------+
+```
+
+*Tip: On the Sign-In page, click any of the "Scenario Demo" buttons to log in directly without typing credentials!*
+
+---
+
+## 🏗️ Technical Architecture
+
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    subgraph Frontend["Client Layer (HTML5 / Bootstrap 5 / JS / Chart.js)"]
+        UI_Dash["Dashboard (KPIs, Charts)"]
+        UI_Txn["Income & Expense Manager"]
+        UI_Bud["Budget Planner"]
+        UI_Goal["Savings & Emergency Tracker"]
+        UI_Chat["AI Advisor Chat (Markdown, Stream)"]
+        UI_Rep["Monthly Executive Report"]
+    end
+
+    subgraph Backend["Flask Application Layer"]
+        AppFactory["create_app() Factory"]
+        AuthBP["Auth Blueprint (Flask-Login)"]
+        DashBP["Dashboard Blueprint"]
+        TxnBP["Transactions Blueprint"]
+        BudgetBP["Budget Blueprint"]
+        GoalsBP["Goals Blueprint"]
+        AdvisorBP["AI Advisor Blueprint"]
+        ReportsBP["Reports Blueprint"]
+        SettingsBP["Settings Blueprint"]
+        AdvisorEngine["AI Advisor Engine (ai_advisor.py)"]
+    end
+
+    subgraph Intelligence["AI Layer"]
+        GeminiSDK["Google GenAI SDK (gemini-3.8-flash)"]
+        HeuristicAI["Domain Heuristic Financial Engine"]
+    end
+
+    subgraph Persistence["Storage Layer"]
+        SQLAlchemy["Flask-SQLAlchemy ORM"]
+        SQLiteDB[("SQLite Database: finance.db")]
+    end
+
+    Frontend <-->|HTTP / REST / JSON| Backend
+    Backend <--> SQLAlchemy
+    SQLAlchemy <--> SQLiteDB
+    AdvisorBP <--> AdvisorEngine
+    AdvisorEngine -->|If API Key configured| GeminiSDK
+    AdvisorEngine -->|Fallback / Offline| HeuristicAI
+```
+
+### Database Entity Relationship Diagram
+
+```mermaid
+erDiagram
+    User ||--o{ Income : logs
+    User ||--o{ Expense : logs
+    User ||--o{ Budget : configures
+    User ||--o{ SavingsGoal : tracks
+    User ||--o{ ChatMessage : converses
+    User ||--o{ FinancialReport : generates
+
+    User {
+        int id PK
+        string username
+        string email
+        string password_hash
+        string persona
+        float monthly_income
+        string currency
+        string gemini_api_key
+        datetime created_at
+    }
+
+    Income {
+        int id PK
+        int user_id FK
+        string source
+        float amount
+        string category
+        date date
+        boolean is_recurring
+        string notes
+    }
+
+    Expense {
+        int id PK
+        int user_id FK
+        string title
+        float amount
+        string category
+        date date
+        boolean is_essential
+        string payment_method
+        string notes
+    }
+
+    Budget {
+        int id PK
+        int user_id FK
+        string category
+        float allocated_amount
+        int month
+        int year
+        string notes
+    }
+
+    SavingsGoal {
+        int id PK
+        int user_id FK
+        string title
+        float target_amount
+        float current_amount
+        date target_date
+        string category
+        boolean is_emergency_fund
+    }
+
+    ChatMessage {
+        int id PK
+        int user_id FK
+        string sender
+        text message
+        string model_used
+        datetime created_at
+    }
+
+    FinancialReport {
+        int id PK
+        int user_id FK
+        int month
+        int year
+        float total_income
+        float total_expense
+        float net_savings
+        float savings_rate
+        string top_spending_category
+        text ai_summary
+        text ai_recommendations
+        int financial_health_score
+    }
 ```
 
 ---
 
-## 🚀 Quick Setup & Installation
+## 💻 System Requirements
 
-### Step 1: Clone or Navigate to the Project Directory
+### Hardware Requirements
+- **Processor**: Intel Core i5 (8th Gen or above) / AMD Ryzen 5 or equivalent
+- **RAM**: Minimum 8 GB (Recommended: 16 GB)
+- **Storage**: Minimum 256 GB SSD (or 500 GB HDD)
+- **Internet**: High-speed internet connection (minimum 10 Mbps)
+
+### Software Requirements
+- **Operating System**: Windows 10/11, macOS (Monterey+), or Linux (Ubuntu 20.04+)
+- **Python**: Version 3.8 or above (Compatible with Python 3.14)
+- **Web Browser**: Google Chrome, Mozilla Firefox, or Microsoft Edge
+- **Code Editor**: Visual Studio Code or any preferred IDE
+- **Version Control**: Git
+
+---
+
+## 🚀 Installation & Setup Instructions
+
+### 1. Clone or Open the Workspace
 ```bash
-cd Personal-Finance-Advisor-Bot
+cd c:\Users\Lenovo\OneDrive\Desktop\bot
 ```
 
-### Step 2: (Optional) Create and Activate a Virtual Environment
+### 2. Verify Python & Dependencies
+Ensure Python 3.8+ is installed:
 ```bash
-# Windows
-python -m venv venv
-venv\Scripts\activate
-
-# macOS / Linux
-python3 -m venv venv
-source venv/bin/activate
+python --version
+pip --version
 ```
 
-### Step 3: Install Required Dependencies
+Install required packages:
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 4: Configure Environment Variables
-Copy `.env.example` to `.env`:
-```bash
-cp .env.example .env   # On Windows PowerShell: Copy-Item .env.example .env
-```
-
-Open `.env` and configure your settings:
+### 3. Configure Environment Variables
+Copy `.env.example` to `.env` (already created):
 ```env
-SECRET_KEY=your-secure-random-secret-key
-DATABASE_URL=sqlite:///personal_finance.db
-
-# (Optional) Add your Google Gemini API Key for live AI responses
-# Obtain free from: https://aistudio.google.com/
+SECRET_KEY=dev-secret-key-change-in-production-12345
 GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
+DATABASE_URL=sqlite:///finance.db
+FLASK_ENV=development
 ```
-> *Note: If no Gemini API key is provided, FinBot automatically runs in intelligent local rule-based mode using your real financial data.*
+*(Note: If you don't have a Gemini API key yet, the app runs automatically using its high-fidelity Heuristic Financial Intelligence Engine. You can also paste your Gemini API key anytime via the in-app Settings page).*
 
----
-
-## 🗄️ Database Initialization & Demo Data
-
-Run the seeding script to initialize SQLite tables and populate realistic sample incomes, expenses, budgets, and savings goals:
-
-```bash
-python seed_data.py
-```
-
-### 🔑 Demo Accounts Available:
-| Role | Username | Email | Password | Details |
-| :--- | :--- | :--- | :--- | :--- |
-| **Primary Demo** | `aarav` | `aarav@financebot.ai` | `password123` | Loaded with ₹1.16L income, expenses, over-budget warnings & goals |
-| **Secondary (Isolation)** | `priya` | `priya@financebot.ai` | `password123` | Demonstrates multi-user database isolation |
-
----
-
-## 🏃 Running the Application
-
-Start the Flask development server:
+### 4. Run the Application
+Launch the Flask development server:
 ```bash
 python run.py
 ```
 
 Open your browser and navigate to:
 ```
-http://127.0.0.1:5000
+http://127.0.0.1:5000/
 ```
 
----
-
-## 🧪 Running the Test Suite
-
-Execute the automated test suite to verify authentication, CRUD operations, budget calculations, and AI responses:
+### 5. Running the Automated Test Suite
+Execute the 15 comprehensive unit and integration tests:
 ```bash
-python -m unittest discover tests
+python -m pytest -v
 ```
 
 ---
 
-## 🔒 Security & Best Practices
+## 🔌 API & Route Structure
 
-1. **Password Security**: Passwords are never stored in plain text; salted hashes are generated via `werkzeug.security`.
-2. **User Isolation**: All queries enforce `user_id == current_user.id`.
-3. **Safe API Key Handling**: Secrets are loaded from `.env` and excluded from git via `.gitignore`.
-4. **Input Sanitization**: All numerical and date inputs are validated before database commits.
+| Route | Method | Description |
+|:---|:---:|:---|
+| `/` | `GET` | Main financial dashboard with KPIs, charts, and alerts |
+| `/login` | `GET, POST` | User authentication & sign-in |
+| `/register` | `GET, POST` | Account creation with persona selection |
+| `/logout` | `GET` | User session termination |
+| `/demo-login/<persona_key>` | `GET` | 1-Click scenario switcher (`salaried`, `student`, `freelancer`, `household`) |
+| `/transactions/income` | `GET, POST` | Multi-source earnings logger & filter view |
+| `/transactions/income/delete/<id>` | `POST` | Delete income record |
+| `/transactions/expenses` | `GET, POST` | Expense logging with essential/discretionary tag |
+| `/transactions/expenses/delete/<id>` | `POST` | Delete expense entry |
+| `/budget/` | `GET, POST` | Category budget limits and variance tracking |
+| `/budget/apply-ai-plan` | `POST` | Auto-apply AI recommended budget plan |
+| `/budget/delete/<id>` | `POST` | Remove category budget limit |
+| `/goals/` | `GET, POST` | Savings goals & emergency fund benchmarks |
+| `/goals/contribute/<id>` | `POST` | Deposit capital toward savings milestone |
+| `/goals/delete/<id>` | `POST` | Delete savings goal |
+| `/advisor/` | `GET` | Interactive AI Financial Advisor chatbot view |
+| `/advisor/chat` | `POST` | Real-time chat API endpoint (JSON) |
+| `/advisor/clear` | `POST` | Reset conversation history |
+| `/reports/` | `GET` | Monthly financial report & health score generator |
+| `/reports/save` | `POST` | Save monthly report snapshot to database |
+| `/settings/` | `GET, POST` | Profile, persona, currency, and Gemini API key configuration |
+
+---
+
+## 🛡️ License & Acknowledgments
+
+Developed as part of the AI Financial Planning capstone curriculum under the mentorship of **Sai prathyusha Nagilla** (`prathyusha+mentor@thesmartbridge.com`). Built with Flask, SQLAlchemy, SQLite, and Google Gemini AI.
